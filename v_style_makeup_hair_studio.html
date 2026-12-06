@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0d">
+<title>V-STYLE / Makeup & Hair Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#09090b;--panel:#121216;--panel2:#18181e;--line:#303038;--muted:#9999a5;--text:#f3f1f5;--accent:#a88acb;--accent2:#d2c0e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29202f 0%,#101014 38%,var(--bg) 75%);color:var(--text);font-family:Inter,"Noto Sans JP",system-ui,-apple-system,sans-serif;letter-spacing:.02em}
+header{padding:34px 22px 24px;text-align:center;border-bottom:1px solid #29252e}
+.kicker{font-size:10px;letter-spacing:.35em;color:var(--accent2)}h1{font-family:Georgia,serif;font-weight:500;letter-spacing:.16em;font-size:clamp(26px,5vw,42px);margin:9px 0 5px}header p{color:var(--muted);font-size:12px;margin:0}
+main{width:min(1180px,94vw);margin:25px auto 60px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:18px}
+.panel{background:linear-gradient(145deg,#17171d,#101014);border:1px solid var(--line);border-radius:15px;padding:21px;box-shadow:0 18px 45px #0005}
+.panel h2{font-size:13px;font-weight:600;letter-spacing:.18em;margin:0 0 18px;color:var(--accent2)}
+.section{padding:0 0 17px;margin:0 0 17px;border-bottom:1px solid #292930}.section:last-child{border:0;margin:0;padding:0}
+.section-title{font-size:11px;color:#c7b5dc;letter-spacing:.13em;margin-bottom:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}
+select,input[type=text],textarea{width:100%;background:#0b0b0f;border:1px solid #393640;border-radius:8px;color:var(--text);padding:10px 11px;font:inherit;font-size:12px;outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:280px;resize:vertical;line-height:1.75}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+button{border:1px solid #574b62;background:#211b29;color:#eee6f6;padding:11px 15px;border-radius:8px;font:inherit;font-size:12px;letter-spacing:.06em;cursor:pointer;transition:.2s}
+button:hover{background:#33283e;border-color:var(--accent)}button.primary{background:linear-gradient(110deg,#7f639d,#b69acb);border:0;color:#100d13;font-weight:700}button.subtle{background:#101014;border-color:#37343c;color:#c9c3ce}
+.output-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.output-head h2{margin:0}.count{font-size:10px;color:var(--muted)}
+.note{font-size:10px;color:var(--muted);line-height:1.7;margin-top:12px}
+.chiprow{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.chip{font-size:10px;padding:5px 8px;border:1px solid #393340;border-radius:20px;color:#c8b9d5}
+footer{text-align:center;color:#686570;font-size:10px;letter-spacing:.12em;padding:0 20px 28px}
+@media(max-width:820px){main{grid-template-columns:1fr}.panel{padding:17px}header{padding-top:27px}.grid{gap:9px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">DARK BEAUTY CREATIVE STUDIO</div>
+  <h1>V-STYLE</h1>
+  <p>MAKEUP & HAIR PROMPT GENERATOR</p>
+</header>
+<main>
+<section class="panel">
+<h2>01 / STYLE CONFIGURATION</h2>
+<div class="section">
+ <div class="section-title">CONCEPT</div>
+ <div class="grid">
+  <div class="field"><label for="genre">V系テイスト</label><select id="genre"><option>耽美・ゴシック</option><option>クラシカル・ヴィジュアル系</option><option>ダーク・ロック</option><option>和ゴシック</option><option>近未来・サイバー</option><option>退廃・アンダーグラウンド</option><option>エレガント・王子系</option><option>中性的・ドール系</option></select></div>
+  <div class="field"><label for="mood">全体のムード</label><select id="mood"><option>妖艶でミステリアス</option><option>冷たく退廃的</option><option>華やかでドラマチック</option><option>繊細で儚げ</option><option>鋭く攻撃的</option><option>気品があり優雅</option><option>ダークで挑発的</option></select></div>
+  <div class="field"><label for="gender">モデル表現</label><select id="gender"><option>成人男性・中性的</option><option>成人男性・シャープ</option><option>ジェンダーレス</option><option>成人女性</option><option>性別を限定しない</option></select></div>
+  <div class="field"><label for="finish">仕上がり</label><select id="finish"><option>リアルなプロ撮影・高精細</option><option>リアル寄りのファッションエディトリアル</option><option>少しイラスト調</option><option>耽美なデジタルアート</option></select></div>
+ </div>
+</div>
+<div class="section">
+ <div class="section-title">HAIR DESIGN</div>
+ <div class="grid">
+  <div class="field"><label for="hairStyle">ヘアスタイル</label><select id="hairStyle"><option>レイヤーを深く入れたウルフ</option><option>長めの前髪を流したロングレイヤー</option><option>姫カットを取り入れたロング</option><option>無造作なシャギーミディアム</option><option>襟足を長く残したショートウルフ</option><option>センターパートのロング</option><option>左右非対称のアシンメトリー</option><option>逆毛を立てた立体的な盛り髪</option><option>タイトなストレートロング</option></select></div>
+  <div class="field"><label for="hairColor">髪色</label><select id="hairColor"><option>艶やかなホワイトシルバー</option><option>漆黒</option><option>ブルーブラック</option><option>スモーキーパープル</option><option>ワインレッド</option><option>アッシュグレー</option><option>プラチナブロンド</option><option>黒をベースに紫のインナー</option><option>シルバーから黒へのグラデーション</option></select></div>
+  <div class="field"><label for="bangs">前髪・顔周り</label><select id="bangs"><option>片目にかかる長い斜め前髪</option><option>両目の横に細い束を落とす</option><option>目元を覆う重めの前髪</option><option>センターで分けて頬に沿わせる</option><option>額を見せた立ち上げバング</option><option>細い毛束を不規則に散らす</option></select></div>
+  <div class="field"><label for="texture">質感・動き</label><select id="texture"><option>濡れたような艶と束感</option><option>さらさらで繊細なストレート</option><option>空気を含んだふんわり感</option><option>ドライでマットな質感</option><option>毛先に強い動きをつける</option><option>緻密に整えたグロッシーな質感</option></select></div>
+  <div class="field"><label for="volume">ボリューム</label><select id="volume"><option>トップに高さ、襟足は長く</option><option>自然なボリューム</option><option>タイトで頭に沿わせる</option><option>サイドを大きく広げる</option><option>根元から大胆に立ち上げる</option></select></div>
+  <div class="field"><label for="hairDetail">追加ヘアディテール</label><select id="hairDetail"><option>細い毛束を丁寧に作り込む</option><option>編み込みと細い三つ編み</option><option>黒いリボンや細いアクセサリー</option><option>メタルピンを控えめに配置</option><option>左右で長さと流れを変える</option><option>装飾なしで髪の造形を際立たせる</option></select></div>
+ </div>
+</div>
+<div class="section">
+ <div class="section-title">MAKEUP DESIGN</div>
+ <div class="grid">
+  <div class="field"><label for="base">ベースメイク</label><select id="base"><option>陶器のように滑らかな白肌</option><option>透明感のあるセミマット肌</option><option>血色を抑えたクールな白肌</option><option>自然な質感を残した美肌</option></select></div>
+  <div class="field"><label for="eyeshadow">アイシャドウ</label><select id="eyeshadow"><option>黒から深い紫へのスモーキーグラデーション</option><option>黒とボルドーの退廃的なグラデーション</option><option>シルバーとグレーのメタリック</option><option>赤みのあるブラウンと黒</option><option>青みのあるグレーと黒</option><option>淡い藤色とパールホワイト</option><option>漆黒のマットな囲み目</option></select></div>
+  <div class="field"><label for="liner">アイライン</label><select id="liner"><option>目尻を長く鋭く跳ね上げる</option><option>上下を黒で囲む濃密ライン</option><option>目頭から目尻まで細く繊細に</option><option>下まぶたに長い影を作る</option><option>左右非対称のアートライン</option></select></div>
+  <div class="field"><label for="lash">まつ毛</label><select id="lash"><option>長く束感のある黒いまつ毛</option><option>目尻を強調した扇状のまつ毛</option><option>繊細で長いセパレートまつ毛</option><option>上下とも濃密でドラマチック</option></select></div>
+  <div class="field"><label for="brow">眉</label><select id="brow"><option>細く長いシャープな眉</option><option>角度をつけた強い眉</option><option>自然な平行眉をダークに整える</option><option>眉山を強調したアーチ眉</option><option>髪色に合わせた淡い眉</option></select></div>
+  <div class="field"><label for="lip">リップ</label><select id="lip"><option>深いボルドーのマットリップ</option><option>黒に近いプラムカラー</option><option>青みのあるローズ</option><option>血色を抑えたヌードカラー</option><option>透明感のあるワインレッド</option><option>艶を抑えたブラックレッド</option></select></div>
+  <div class="field"><label for="contour">陰影・チーク</label><select id="contour"><option>頬骨を際立たせるクールなシェーディング</option><option>血色を抑えた青みグレーの陰影</option><option>淡いモーヴを薄く入れる</option><option>シャープな輪郭と控えめな陰影</option><option>目の下に赤紫のニュアンス</option></select></div>
+  <div class="field"><label for="accent">ポイント装飾</label><select id="accent"><option>目尻に繊細なシルバーライン</option><option>目元に小さな黒いラインアート</option><option>目頭に控えめなパール</option><option>涙袋に淡い紫の陰影</option><option>装飾なし、メイクの完成度を重視</option><option>小さなストーンを目尻に配置</option></select></div>
+ </div>
+</div>
+<div class="section">
+ <div class="section-title">CAMERA & FINISH</div>
+ <div class="grid">
+  <div class="field"><label for="lighting">照明</label><select id="lighting"><option>柔らかな正面光と紫のリムライト</option><option>ドラマチックなローキー照明</option><option>白いビューティーディッシュ光</option><option>冷たい青紫のスタジオライト</option><option>柔らかな拡散光</option></select></div>
+  <div class="field"><label for="framing">構図</label><select id="framing"><option>顔のアップ・正面</option><option>胸上のポートレート</option><option>斜め45度の顔アップ</option><option>横顔のビューティーショット</option><option>頭部全体が見える正面構図</option></select></div>
+ </div>
+ <div class="field" style="margin-top:11px"><label for="extra">追加指定（自由入力）</label><input id="extra" type="text" placeholder="例：右目だけ赤いカラコン、黒いレースのヘッドドレス"></div>
+</div>
+<div class="actions">
+ <button class="primary" id="generate">プロンプトを生成</button>
+ <button class="subtle" id="random">ランダム提案</button>
+ <button class="subtle" id="reset">初期設定に戻す</button>
+</div>
+</section>
+<section class="panel">
+<div class="output-head"><h2>02 / GENERATED PROMPT</h2><span class="count" id="count">0 文字</span></div>
+<p class="note">設定内容を画像生成AI向けの詳細な日本語プロンプトにまとめます。生成後、必要に応じて自由に編集できます。</p>
+<textarea id="output" spellcheck="false" placeholder="「プロンプトを生成」を押すと、ここに詳細な指示が表示されます。"></textarea>
+<div class="actions">
+ <button class="primary" id="copy">プロンプトをコピー</button>
+ <button class="subtle" id="selectAll">全文を選択</button>
+</div>
+<div class="section" style="margin-top:23px">
+ <div class="section-title">PROMPT CHECKLIST</div>
+ <div class="chiprow"><span class="chip">髪型・毛流れ</span><span class="chip">髪色・艶</span><span class="chip">アイメイク</span><span class="chip">肌・陰影</span><span class="chip">リップ</span><span class="chip">照明・構図</span><span class="chip">高精細描写</span></div>
+ <p class="note">人物の顔立ちや元画像の雰囲気を維持したい場合は、追加指定欄に「元画像の顔立ち・人物・絵柄を変えない」と入力してください。</p>
+</div>
+</section>
+</main>
+<footer>V-STYLE CREATIVE TOOL · SINGLE FILE EDITION</footer>
+<script>
+const ids=['genre','mood','gender','finish','hairStyle','hairColor','bangs','texture','volume','hairDetail','base','eyeshadow','liner','lash','brow','lip','contour','accent','lighting','framing','extra'];
+const $=id=>document.getElementById(id);
+function val(id){return $(id).value}
+function build(){
+ const p=`ヴィジュアル系（V系）の高度に作り込まれたヘアメイクを施したポートレート。
+
+【コンセプト】
+${val('genre')}の世界観。全体のムードは${val('mood')}。モデル表現は${val('gender')}。仕上がりは${val('finish')}。
+
+【ヘアスタイリング】
+ヘアスタイルは${val('hairStyle')}。髪色は${val('hairColor')}。前髪と顔周りは${val('bangs')}。髪の質感は${val('texture')}。シルエットは${val('volume')}。追加ディテールとして${val('hairDetail')}。毛束を一本ずつ丁寧に描写し、髪の流れ、レイヤー、毛先の動き、自然な立体感を明瞭に表現する。髪に美しい艶を与え、一本一本が潰れない精密な仕上がりにする。
+
+【メイクアップ】
+ベースメイク：${val('base')}。肌のキメを滑らかに整えながら、立体感と自然な肌の質感を残す。
+アイシャドウ：${val('eyeshadow')}。アイライン：${val('liner')}。まつ毛：${val('lash')}。眉：${val('brow')}。リップ：${val('lip')}。陰影とチーク：${val('contour')}。ポイント装飾：${val('accent')}。
+目元は左右のバランスを整え、アイシャドウの境界を丁寧にぼかす。目の形を美しく見せ、繊細なグラデーションと精密なラインを描く。メイクの各パーツが明確に認識できる高い描写密度にする。
+
+【撮影・画質】
+構図は${val('framing')}。照明は${val('lighting')}。顔と目元に正確にフォーカスし、髪の艶、肌の滑らかさ、アイメイクの細部まで鮮明に描写する。プロフェッショナルなビューティーフォトグラファーによるスタジオ撮影。高精細、繊細なディテール、自然な陰影、正確な顔の構造、洗練された色調設計。
+
+【品質指定】
+完成度の高いV系アーティストのヘアメイク。髪型とメイクのデザインを最優先し、装飾を過剰に増やさない。顔のパーツを崩さず、左右の目の位置や輪郭を自然に保つ。ノイズ、ぼやけ、肌の過度な加工、不自然な髪の束、メイクのにじみを避ける。
+${val('extra').trim()?`\\n【追加指定】\\n${val('extra').trim()}`:''}`;
+ $('output').value=p;$('count').textContent=p.length.toLocaleString()+' 文字';
+}
+function randomize(){
+ for(const id of ids){if(id==='extra')continue;const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=Math.floor(Math.random()*el.options.length)}
+ build();
+}
+$('generate').addEventListener('click',build);
+$('random').addEventListener('click',randomize);
+$('reset').addEventListener('click',()=>{ids.forEach(id=>{const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=''});build()});
+$('copy').addEventListener('click',async()=>{const t=$('output');if(!t.value)build();try{await navigator.clipboard.writeText($('output').value);$('copy').textContent='コピーしました';setTimeout(()=>$('copy').textContent='プロンプトをコピー',1500)}catch(e){t.select();document.execCommand('copy');$('copy').textContent='コピーしました'}});
+$('selectAll').addEventListener('click',()=>$('output').select());
+$('output').addEventListener('input',()=>$('count').textContent=$('output').value.length.toLocaleString()+' 文字');
+build();
+</script>
+</body>
+</html>
